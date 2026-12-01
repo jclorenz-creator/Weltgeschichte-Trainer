@@ -291,7 +291,7 @@ function januaryVisuals(week, n, title) {
         const card = `<b>${key}</b><br>${text}`;
         const link = week.links?.[article] ?? mindmapArticles[n]?.[key];
         return link
-          ? `<li class="mindmap-linked"><a class="sketch-article" href="${link}" target="_blank" rel="noopener">${card}<br><small>Artikel öffnen ↗</small></a></li>`
+          ? `<li class="mindmap-linked"><a class="sketch-article" href="${link}">${card}<br><small>Artikel öffnen ↗</small></a></li>`
           : `<li>${card}</li>`;
       }).join('')}</ul>
     </div>
@@ -300,7 +300,7 @@ function januaryVisuals(week, n, title) {
       const card = `<span aria-hidden="true">${symbols[n - 1][i]}</span><b>${key}</b><br>${text}`;
       const link = week.links?.[article] ?? sketchArticles[n]?.[key];
       return link
-        ? `<a class="sketch-article" href="${link}" target="_blank" rel="noopener">${card}<br><small>Artikel öffnen ↗</small></a>`
+        ? `<a class="sketch-article" href="${link}">${card}<br><small>Artikel öffnen ↗</small></a>`
         : '<div>' + card + '</div>';
     }).join('')}</div>
     <h4>Zeitstrahl</h4>
