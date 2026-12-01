@@ -310,6 +310,124 @@ function januaryVisuals(week, n, title) {
     </figure>`;
 }
 
+const weeklyBooks = [
+  [
+    "Johannes Krause und Thomas Trappe",
+    "Die Reise unserer Gene",
+    "Wie alte DNA hilft, die Herkunft und Verwandtschaft früher Menschen zu untersuchen.",
+    "https://shop.volkshausbuch.ch/detail/ISBN-2244021053357/Krause-Johannes/Die-Reise-unserer-Gene",
+    "Buchhandlung Volkshaus"
+  ],
+  [
+    "Rebecca Wragg Sykes",
+    "Der verkannte Mensch",
+    "Eine archäologische Spurensuche zum Alltag und zu den Fähigkeiten der Neandertaler.",
+    "https://www.ebook.de/de/product/41793684/rebecca_wragg_sykes_der_verkannte_mensch.html",
+    "ebook.de"
+  ],
+  [
+    "Johannes Krause und Thomas Trappe",
+    "Die Reise unserer Gene",
+    "Lies diesmal mit Blick auf Wanderungen: Wie ergänzen sich Genetik und Archäologie bei der Besiedlung Europas?",
+    "https://shop.volkshausbuch.ch/detail/ISBN-2244021053357/Krause-Johannes/Die-Reise-unserer-Gene",
+    "Buchhandlung Volkshaus"
+  ],
+  [
+    "Hermann Parzinger",
+    "Die Steinzeit",
+    "Für diese Woche lohnt sich der Abschnitt zur Jungsteinzeit und zum Übergang zu Ackerbau und Viehhaltung.",
+    "https://www.buchhaus.ch/de/ebooks/geschichte/detail/ISBN-2244090138177/Parzinger-Hermann/Die-Steinzeit",
+    "Buchhaus"
+  ],
+  [
+    "Eckart Frahm",
+    "Geschichte des alten Mesopotamien",
+    "Zur Vertiefung von Stadtentstehung, Keilschrift und Herrschaft in Mesopotamien.",
+    "https://www.orellfuessli.ch/shop/home/artikeldetails/A1031229318"
+  ],
+  [
+    "Martin Bommas",
+    "Das Alte Ägypten",
+    "Verbindet die Geschichte der Pharaonen mit Schrift, Kunst und Zeugnissen des Alltags.",
+    "https://www.orellfuessli.ch/shop/home/artikeldetails/A1034747315"
+  ],
+  [
+    "Hermann Kulke und Dietmar Rothermund",
+    "Geschichte Indiens",
+    "Beginne beim Abschnitt zur Indus-Kultur. Das Buch führt von dort durch die weitere Geschichte des Subkontinents.",
+    "https://www.orellfuessli.ch/shop/home/artikeldetails/A1048187062"
+  ],
+  [
+    "Kai Vogelsang",
+    "Geschichte Chinas",
+    "Lies den Einstieg zur frühen Geschichte Chinas und ordne die Shang-Zeit darin ein.",
+    "https://www.exlibris.ch/de/buecher-buch/e-books-deutsch/kai-vogelsang/geschichte-chinas/id/9783159606941/",
+    "Ex Libris"
+  ],
+  [
+    "Raimund Schulz und Uwe Walter",
+    "Griechische Geschichte ca. 800–322 v. Chr.",
+    "Für diese Woche eignen sich die frühen Kapitel zur Herausbildung der Poleis und zur archaischen Welt.",
+    "https://www.untertor.ch/detail/ISBN-2244043256064/Schulz-Raimund/Griechische-Geschichte-ca.-800-322-v.-Chr",
+    "Buchhandlung Untertor"
+  ],
+  [
+    "Raimund Schulz",
+    "Athen und Sparta",
+    "Vertieft den Vergleich beider Stadtstaaten und erklärt den Weg in den Peloponnesischen Krieg.",
+    "https://www.orellfuessli.ch/shop/home/artikeldetails/A1039206007"
+  ],
+  [
+    "Platon",
+    "Apologie des Sokrates",
+    "Eine philosophische Primärquelle. Prüfe beim Lesen, wie Platons Sokrates seine Lebensweise vor Gericht verteidigt.",
+    "https://www.orellfuessli.ch/shop/home/artikeldetails/A1033468309"
+  ],
+  [
+    "Hans-Joachim Gehrke",
+    "Alexander der Grosse",
+    "Eine kompakte historische Einordnung von Alexanders Herrschaft und seinen Feldzügen.",
+    "https://www.obergassbuecher.ch/detail/ISBN-2244052128482/Gehrke-Hans-Joachim/Alexander-der-Grosse",
+    "Obergass Bücher"
+  ],
+  [
+    "Klaus Bringmann",
+    "Geschichte der römischen Republik",
+    "Vertieft den Zusammenhang zwischen politischer Ordnung, Expansion und den Krisen der Republik.",
+    "https://www.buchhaus.ch/de/ebooks/geschichte/detail/ISBN-2244019928391/Bringmann-Klaus/Geschichte-der-r%C3%B6mischen-Republik",
+    "Buchhaus"
+  ],
+  [
+    "Werner Eck",
+    "Augustus und seine Zeit",
+    "Zeigt, wie Octavian nach den Bürgerkriegen die neue Herrschaftsordnung des Prinzipats aufbaute.",
+    "https://bildungsservice.lesestoff.ch/de/detail/ISBN-2244063363179/Eck-Werner/Augustus-und-seine-Zeit",
+    "Lesestoff"
+  ],
+  [
+    "Mary Beard",
+    "Die Kaiser von Rom",
+    "Untersucht, wie die römischen Kaiser herrschten und wie ihre Macht im Alltag sichtbar wurde.",
+    "https://www.buchhaus.ch/de/ebooks/geschichte/detail/ISBN-2244073132468/Beard-Mary/Die-Kaiser-von-Rom",
+    "Buchhaus"
+  ],
+  [
+    "Kyle Harper",
+    "Fatum",
+    "Eine Vertiefung zu Klima und Seuchen. Vergleiche Harpers Deutung mit den politischen Ursachen aus der Wochenlektion.",
+    "https://www.orellfuessli.ch/shop/home/artikeldetails/A1070651607"
+  ]
+];
+
+function renderWeeklyBooks(n) {
+  const book = weeklyBooks[n - 1];
+  if (!book) return '';
+  const [author, title, note, url, shop = 'Orell Füssli'] = book;
+  return `<section class="day"><h3>E-Book-Tipp zum Wochenabschluss</h3>
+    <p>${author} · <strong>${title}</strong></p><p>${note}</p>
+    <p><a href="${url}" target="_blank" rel="noopener">E-Book bei ${shop} öffnen ↗</a></p></section>`;
+}
+
 function renderJanuary(week, n, title) {
   const sections = [
     ['Historische Einführung und Fachartikel', '<p>6 Min. Einführung, 10 Min. Fachartikel, 4 Min. Notizen.</p>'
@@ -334,7 +452,7 @@ function renderJanuary(week, n, title) {
     <article class="january-week">${sections.map(([heading, body], i) => {
       const [day,, minutes] = days[i].split('|');
       return `<section class="day"><small>${day} · ${minutes} Min.</small><h3>${heading}</h3>${body}</section>`;
-    }).join('')}</article><p>${neighbors}</p>`;
+    }).join('')}${renderWeeklyBooks(n)}</article><p>${neighbors}</p>`;
   wireJanuaryQuiz(app.querySelector('.january-quiz'), n);
 }
 
