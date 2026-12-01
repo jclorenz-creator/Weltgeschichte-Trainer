@@ -10,6 +10,7 @@
 .mindmap li, .sketches div, .sketch-article { padding: .65rem; background: #f5f1e8; border: 1px solid #ddd5c6; border-radius: 6px; }
 .sketch-article { display: block; color: inherit; text-decoration: none; }
 .mindmap li.mindmap-linked { padding: 0; }
+.mindmap li.mindmap-full-link { border: 0; }
 .mindmap-linked a { height: 100%; }
 .sketch-article small { color: #315d54; text-decoration: underline; }
 .sketch-article:hover, .sketch-article:focus-visible { outline: 2px solid #56746c; outline-offset: 2px; }
@@ -260,9 +261,9 @@ function januaryList(items, tag = 'ul') {
 }
 
 const sketchArticles = {
-  "5": {"Wasser":"https://de.wikipedia.org/wiki/Bew%C3%A4sserung","Ähre":"https://de.wikipedia.org/wiki/Neolithische_Revolution","Tafel":"https://de.wikipedia.org/wiki/Tontafel","Krone":"https://de.wikipedia.org/wiki/Sargon_von_Akkad"},
+  "5": {"Wasser": "https://de.wikipedia.org/wiki/Bew%C3%A4sserung", "Ähre": "https://de.wikipedia.org/wiki/Getreidespeicher", "Tafel": "https://de.wikipedia.org/wiki/Tontafel", "Krone": "https://de.wikipedia.org/wiki/Sargon_von_Akkad"},
   "7": {"Ziegel":"https://de.wikipedia.org/wiki/Mohenjo-Daro","Brunnen":"https://de.wikipedia.org/wiki/Dholavira","Waage":"https://de.wikipedia.org/wiki/Indus-Kultur","Siegel":"https://de.wikipedia.org/wiki/Indus-Schrift"},
-  "8": {"Reis":"https://de.wikipedia.org/wiki/Reis","Jade":"https://de.wikipedia.org/wiki/Liangzhu-Kultur","Bronze":"https://de.wikipedia.org/wiki/Shang-Dynastie","Knochen":"https://de.wikipedia.org/wiki/Orakelknochen"},
+  "8": {"Reis": "https://de.wikipedia.org/wiki/Hemudu-Kultur", "Jade": "https://de.wikipedia.org/wiki/Liangzhu-Kultur", "Bronze": "https://de.wikipedia.org/wiki/Shang-Dynastie", "Knochen": "https://de.wikipedia.org/wiki/Orakelknochen"},
   "1": {"Fuss":"https://de.wikipedia.org/wiki/Laetoli","Knochen":"https://de.wikipedia.org/wiki/Australopithecus_afarensis","Schichten":"https://de.wikipedia.org/wiki/Stratigraphie_(Geologie)","Baum":"https://de.wikipedia.org/wiki/Stammesgeschichte_des_Menschen"},
   "2": {"Stein":"https://www.nmz.uzh.ch/de/dauerausstellung/NMZ_2024/neandertaler.html","Kralle":"https://de.wikipedia.org/wiki/Neandertaler#Körperschmuck,_symbolisches_Denken","DNA":"https://de.wikipedia.org/wiki/Neandertaler#Nachweis_von_Introgression","Lupe":"https://www.tagesschau.de/wissen/forschung/neandertaler-europa-aussterben-100.html"},
   "3": {"Regen":"https://de.wikipedia.org/wiki/Out-of-Africa-Theorie","Meer":"https://de.wikipedia.org/wiki/Beringia","Inseln":"https://de.wikipedia.org/wiki/Wallacea_(Gebiet)","Spuren":"https://www.spektrum.de/news/transportmittel-schleifspuren-aus-eiszeitlichem-amerika-entdeckt/2255015"},
@@ -272,7 +273,28 @@ const sketchArticles = {
     "Boot": "https://www.uni-muenster.de/IAEK/institut/aegyptologie/verkehrswege_schifffahrt.html",
     "Pyramide": "https://www.spektrum.de/news/der-bautrupp-von-koenig-cheops/2043238",
     "Scherbe": "https://www.csmc.uni-hamburg.de/publications/aom/mom/54-de.html"
-  }
+  },
+  "9": {"Tontafel": "https://de.wikipedia.org/wiki/Linear_B", "Stadt": "https://de.wikipedia.org/wiki/Polis", "Schiff": "https://de.wikipedia.org/wiki/Griechische_Kolonisation"},
+  "10": {"Heloten": "https://de.wikipedia.org/wiki/Heloten", "Trireme": "https://de.wikipedia.org/wiki/Triere"},
+  "11": {"Fragezeichen": "https://de.wikipedia.org/wiki/M%C3%A4eutik", "Schatten": "https://de.wikipedia.org/wiki/H%C3%B6hlengleichnis", "Schule": "https://de.wikipedia.org/wiki/Platonische_Akademie", "Weg": "https://de.wikipedia.org/wiki/Nikomachische_Ethik"},
+  "12": {"Kunst": "https://de.wikipedia.org/wiki/Hellenismus#Kunst_und_Kultur"},
+  "14": {"Kalender": "https://de.wikipedia.org/wiki/Iden_des_M%C3%A4rz", "Flotte": "https://de.wikipedia.org/wiki/Schlacht_bei_Actium"},
+  "15": {"Bürgerrecht": "https://de.wikipedia.org/wiki/Constitutio_Antoniniana"},
+  "17": {"Massstab": "https://de.wikipedia.org/wiki/Qin_Shihuangdi"},
+  "18": {"Säule": "https://de.wikipedia.org/wiki/Ashoka-Edikte"},
+  "19": {"Reise": "https://de.wikipedia.org/wiki/Sankin_k%C5%8Dtai", "Uniform": "https://de.wikipedia.org/wiki/Meiji-Restauration"},
+  "20": {"Pferd": "https://de.wikipedia.org/wiki/Mongolisches_Reich", "Siegel": "https://de.wikipedia.org/wiki/Yuan-Dynastie"},
+  "23": {"Gleichung": "https://de.wikipedia.org/wiki/Al-Chwarizmi", "Papier": "https://de.wikipedia.org/wiki/Papier#Geschichte"},
+  "25": {"Fluchtpunkt": "https://de.wikipedia.org/wiki/Zentralprojektion"},
+  "26": {"Quadrat": "https://de.wikipedia.org/wiki/Vitruvianischer_Mensch"},
+  "27": {"Terrasse": "https://de.wikipedia.org/wiki/Terrassenfeldbau", "Knoten": "https://de.wikipedia.org/wiki/Quipu"},
+  "28": {"Linie": "https://de.wikipedia.org/wiki/Vertrag_von_Tordesillas"},
+  "32": {"Buch": "https://de.wikipedia.org/wiki/Aufkl%C3%A4rung"},
+  "34": {"Erklärung": "https://de.wikipedia.org/wiki/Erkl%C3%A4rung_der_Menschen-_und_B%C3%BCrgerrechte"},
+  "35": {"Gesetzbuch": "https://de.wikipedia.org/wiki/Code_civil", "Bündnis": "https://de.wikipedia.org/wiki/Rheinbund"},
+  "36": {"Barrikade": "https://de.wikipedia.org/wiki/Februarrevolution_1848", "Verfassung": "https://de.wikipedia.org/wiki/Paulskirchenverfassung", "Zwei Kammern": "https://de.wikipedia.org/wiki/Bundesversammlung_(Schweiz)"},
+  "39": {"Konferenztisch": "https://de.wikipedia.org/wiki/Kongokonferenz"},
+  "40": {"Telegramm": "https://de.wikipedia.org/wiki/Julikrise"}
 };
 
 const mindmapArticles = {
@@ -288,7 +310,23 @@ const mindmapArticles = {
     "Königtum": "https://www.spektrum.de/news/staatsgruendung-die-nullte-dynastie-der-alten-aegypter/2203491",
     "Monumente": "https://nationalgeographic.de/geschichte-und-kultur/2022/06/geheimnisvolle-weltwunder-die-pyramiden-von-gizeh/",
     "Alltag": "https://www.planet-wissen.de/geschichte/antike/pharaonen/pwiedaslebenimaltenaegypten100.html"
-  }
+  },
+  "9": {"Polis": "https://de.wikipedia.org/wiki/Polis", "Kolonisation": "https://de.wikipedia.org/wiki/Griechische_Kolonisation"},
+  "10": {"Sparta": "https://de.wikipedia.org/wiki/Sparta", "Bündnisse": "https://de.wikipedia.org/wiki/Peloponnesischer_Krieg"},
+  "11": {"Sokrates": "https://de.wikipedia.org/wiki/Sokrates", "Platon": "https://de.wikipedia.org/wiki/Platon", "Aristoteles": "https://de.wikipedia.org/wiki/Aristoteles", "Gutes Leben": "https://de.wikipedia.org/wiki/Nikomachische_Ethik"},
+  "14": {"Octavian": "https://de.wikipedia.org/wiki/Augustus", "Actium": "https://de.wikipedia.org/wiki/Schlacht_bei_Actium", "Prinzipat": "https://de.wikipedia.org/wiki/Prinzipat"},
+  "17": {"Qin": "https://de.wikipedia.org/wiki/Qin-Dynastie"},
+  "18": {"Herrschaft und Religion": "https://de.wikipedia.org/wiki/Ashoka"},
+  "19": {"Meiji": "https://de.wikipedia.org/wiki/Meiji-Restauration"},
+  "20": {"Steppe": "https://de.wikipedia.org/wiki/Dschingis_Khan", "Nachfolgereiche": "https://de.wikipedia.org/wiki/Mongolisches_Reich"},
+  "23": {"Wissenschaft": "https://www.deutschlandfunkkultur.de/muslimische-universalgelehrte-die-bluetezeit-der-100.html"},
+  "25": {"Verbreitung": "https://de.wikipedia.org/wiki/Geschichte_des_Buchdrucks"},
+  "32": {"Institutionen": "https://de.wikipedia.org/wiki/Montesquieu"},
+  "34": {"Bürgerrechte": "https://de.wikipedia.org/wiki/Erkl%C3%A4rung_der_Menschen-_und_B%C3%BCrgerrechte"},
+  "35": {"Rechtsordnung": "https://de.wikipedia.org/wiki/Code_civil"},
+  "36": {"Parlament": "https://de.wikipedia.org/wiki/Frankfurter_Nationalversammlung"},
+  "39": {"Konferenz": "https://de.wikipedia.org/wiki/Kongokonferenz", "Widerstand": "https://de.wikipedia.org/wiki/V%C3%B6lkermord_an_den_Herero_und_Nama"},
+  "40": {"Balkan": "https://de.wikipedia.org/wiki/Attentat_von_Sarajevo"}
 };
 
 function januaryVisuals(week, n, title) {
@@ -299,16 +337,16 @@ function januaryVisuals(week, n, title) {
       <strong>${title}</strong>
       <ul>${week.branches.map(([key, text, article]) => {
         const card = `<b>${key}</b><br>${text}`;
-        const link = week.links?.[article] ?? mindmapArticles[n]?.[key];
+        const link = mindmapArticles[n]?.[key] ?? week.links?.[article];
         return link
-          ? `<li class="mindmap-linked"><a class="sketch-article" href="${link}">${card}<br><small>Artikel öffnen ↗</small></a></li>`
+          ? `<li class="mindmap-linked${n > 4 ? ' mindmap-full-link' : ''}"><a class="sketch-article" href="${link}">${card}<br><small>Artikel öffnen ↗</small></a></li>`
           : `<li>${card}</li>`;
       }).join('')}</ul>
     </div>
     <h4>Sketchnotes</h4>
     <div class="sketches">${week.sketch.map(([key, text, article], i) => {
       const card = `<span aria-hidden="true">${symbols[n - 1][i]}</span><b>${key}</b><br>${text}`;
-      const link = week.links?.[article] ?? sketchArticles[n]?.[key];
+      const link = sketchArticles[n]?.[key] ?? week.links?.[article];
       return link
         ? `<a class="sketch-article" href="${link}">${card}<br><small>Artikel öffnen ↗</small></a>`
         : '<div>' + card + '</div>';
