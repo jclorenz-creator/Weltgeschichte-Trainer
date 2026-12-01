@@ -778,9 +778,9 @@ const dezember = [
       "https://www.bpb.de/themen/wirtschaft/freihandel/"
     ],
     "book": [
-      "Ulrich Beck",
-      "Was ist Globalisierung?",
-      "Lies das Buch als historischen Debattenbeitrag und prüfe, welche Fragen zur Verantwortung von Unternehmen und Staaten es aufwirft."
+      "Andrea Komlosy",
+      "Globalisierung im Übergang",
+      "Vergleiche zwei Deutungen des Wandels der Weltwirtschaft. Achte darauf, welche Rolle politische Konflikte und neue Handelsbeziehungen spielen."
     ],
     "deepDives": [
       [
