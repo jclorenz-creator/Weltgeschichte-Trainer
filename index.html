@@ -7,7 +7,10 @@
 .mindmap > strong { display: inline-block; padding: .5rem .9rem; border: 1px solid #56746c; border-radius: 6px; }
 .mindmap ul, .sketches { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: .65rem; }
 .mindmap ul { list-style: none; margin: 0; padding: .7rem 0 0; border-top: 1px solid #56746c; }
-.mindmap li, .sketches div { padding: .65rem; background: #f5f1e8; border: 1px solid #ddd5c6; border-radius: 6px; }
+.mindmap li, .sketches div, .sketch-article { padding: .65rem; background: #f5f1e8; border: 1px solid #ddd5c6; border-radius: 6px; }
+.sketch-article { display: block; color: inherit; text-decoration: none; }
+.sketch-article small { color: #315d54; text-decoration: underline; }
+.sketch-article:hover, .sketch-article:focus-visible { outline: 2px solid #56746c; outline-offset: 2px; }
 .sketches span { float: left; margin-right: .6rem; color: #315d54; font: 1.8rem Georgia, serif; }
 .timeline { border-left: 2px solid #56746c; }
 .january-map { margin: 0; }
@@ -254,6 +257,15 @@ function januaryList(items, tag = 'ul') {
   return '<' + tag + '>' + items.map(item => '<li>' + item + '</li>').join('') + '</' + tag + '>';
 }
 
+const sketchArticles = {
+  "6": {
+    "Pegel": "https://www.planet-wissen.de/natur/fluesse_und_seen/der_nil/pwienilometer100.html",
+    "Boot": "https://www.uni-muenster.de/IAEK/institut/aegyptologie/verkehrswege_schifffahrt.html",
+    "Pyramide": "https://www.spektrum.de/news/der-bautrupp-von-koenig-cheops/2043238",
+    "Scherbe": "https://www.csmc.uni-hamburg.de/publications/aom/mom/54-de.html"
+  }
+};
+
 function januaryVisuals(week, n, title) {
   const symbols = [['👣', '🦴', '▤', '🌿'], ['🪨', '🦅', '🧬', '🔎'], ['🌧', '🌊', '🏝', '👣'], ['🌾', '🐑', '🏺', '🏠'], ['💧', '🌾', '▤', '👑'], ['🌊', '⛵', '△', '▤'], ['▦', '💧', '⚖', '⬡'], ['🌾', '◇', '🏺', '🦴']];
   return `<p>4 Min. Mindmap, 4 Min. Sketchnotes, 3 Min. Zeitstrahl, 4 Min. Karte. Zeichne zum Schluss eine Verbindung zwischen einem Fund und der Aussage, die er stützt.</p>
@@ -263,7 +275,13 @@ function januaryVisuals(week, n, title) {
       <ul>${week.branches.map(([key, text]) => `<li><b>${key}</b><br>${text}</li>`).join('')}</ul>
     </div>
     <h4>Sketchnotes</h4>
-    <div class="sketches">${week.sketch.map(([key, text], i) => `<div><span aria-hidden="true">${symbols[n - 1][i]}</span><b>${key}</b><br>${text}</div>`).join('')}</div>
+    <div class="sketches">${week.sketch.map(([key, text], i) => {
+      const card = `<span aria-hidden="true">${symbols[n - 1][i]}</span><b>${key}</b><br>${text}`;
+      const link = sketchArticles[n]?.[key];
+      return link
+        ? `<a class="sketch-article" href="${link}" target="_blank" rel="noopener">${card}<br><small>Artikel öffnen ↗</small></a>`
+        : '<div>' + card + '</div>';
+    }).join('')}</div>
     <h4>Zeitstrahl</h4>
     <p><small>Die Abstände sind schematisch. Alte Datierungen sind gerundet.</small></p>
     <ol class="timeline">${week.timeline.map(([date, event]) => `<li><b>${date}</b> · ${event}</li>`).join('')}</ol>
