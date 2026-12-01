@@ -9,6 +9,8 @@
 .mindmap ul { list-style: none; margin: 0; padding: .7rem 0 0; border-top: 1px solid #56746c; }
 .mindmap li, .sketches div, .sketch-article { padding: .65rem; background: #f5f1e8; border: 1px solid #ddd5c6; border-radius: 6px; }
 .sketch-article { display: block; color: inherit; text-decoration: none; }
+.mindmap li.mindmap-linked { padding: 0; }
+.mindmap-linked a { height: 100%; }
 .sketch-article small { color: #315d54; text-decoration: underline; }
 .sketch-article:hover, .sketch-article:focus-visible { outline: 2px solid #56746c; outline-offset: 2px; }
 .sketches span { float: left; margin-right: .6rem; color: #315d54; font: 1.8rem Georgia, serif; }
@@ -266,13 +268,28 @@ const sketchArticles = {
   }
 };
 
+const mindmapArticles = {
+  "6": {
+    "Nil": "https://www.planet-wissen.de/natur/fluesse_und_seen/der_nil/index.html",
+    "Königtum": "https://www.spektrum.de/news/staatsgruendung-die-nullte-dynastie-der-alten-aegypter/2203491",
+    "Monumente": "https://nationalgeographic.de/geschichte-und-kultur/2022/06/geheimnisvolle-weltwunder-die-pyramiden-von-gizeh/",
+    "Alltag": "https://www.planet-wissen.de/geschichte/antike/pharaonen/pwiedaslebenimaltenaegypten100.html"
+  }
+};
+
 function januaryVisuals(week, n, title) {
   const symbols = [['👣', '🦴', '▤', '🌿'], ['🪨', '🦅', '🧬', '🔎'], ['🌧', '🌊', '🏝', '👣'], ['🌾', '🐑', '🏺', '🏠'], ['💧', '🌾', '▤', '👑'], ['🌊', '⛵', '△', '▤'], ['▦', '💧', '⚖', '⬡'], ['🌾', '◇', '🏺', '🦴']];
   return `<p>4 Min. Mindmap, 4 Min. Sketchnotes, 3 Min. Zeitstrahl, 4 Min. Karte. Zeichne zum Schluss eine Verbindung zwischen einem Fund und der Aussage, die er stützt.</p>
     <h4>Mindmap</h4>
     <div class="mindmap">
       <strong>${title}</strong>
-      <ul>${week.branches.map(([key, text]) => `<li><b>${key}</b><br>${text}</li>`).join('')}</ul>
+      <ul>${week.branches.map(([key, text]) => {
+        const card = `<b>${key}</b><br>${text}`;
+        const link = mindmapArticles[n]?.[key];
+        return link
+          ? `<li class="mindmap-linked"><a class="sketch-article" href="${link}" target="_blank" rel="noopener">${card}<br><small>Artikel öffnen ↗</small></a></li>`
+          : `<li>${card}</li>`;
+      }).join('')}</ul>
     </div>
     <h4>Sketchnotes</h4>
     <div class="sketches">${week.sketch.map(([key, text], i) => {
